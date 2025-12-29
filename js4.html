@@ -1,0 +1,27 @@
+<!--create a html page to demonstrate the use of prop() function of jQuery-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#chkterms").change(function(){
+                var status=$("#chkterms").prop("checked");
+                if(status==true)
+                $("#btnsave").prop("disabled",false);
+            else
+             $("#btnsave").prop("disabled",true);
+            });
+        });
+
+    </script>
+</head>
+<body>
+    <input type="checkbox" id="chkterms">I agree from the terms & conditions of the company.
+    <br><br>
+    <input type="button" id="btnsave" value="save" disabled="true" >
+</body>
+</html>

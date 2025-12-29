@@ -1,0 +1,38 @@
+<!--Create a html page to read 3 numbers from 3 text-boxes and print
+max numbers from three numbers in a paragraph tag on click a button by by using jQuery-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#btnmax").click(function () {
+                var num1, num2, num3, max;
+                num1 = parseInt($("#tnum1").val());
+                num2 = parseInt($("#tnum2").val());
+                num3 = parseInt($("#tnum3").val());
+
+                max = (num1 > num2) ? ((num1 > num3) ? num1 : num3) : ((num2 > num3) ? num2 : num3);
+23
+                $("#spres").html("Max number is: " + max);
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <input type="number" name="" id="tnum1" placeholder="Enter first number">
+    <br><br>
+    <input type="number" name="" id="tnum2" placeholder="Enter second number"><br><br>
+    <input type="number" name="" id="tnum3" placeholder="Enter third number"><br><br>
+    <input type="button" id="btnmax" value="Find max number">
+    <br><br>
+    <span id="spres"></span>
+
+</body>
+
+</html>

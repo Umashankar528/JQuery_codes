@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#bulb").mouseover(function(){
+                $("#bulb").attr("src","IMG/img_bulb_on.jpeg")
+            });
+            $("#bulb").mouseout(function(){
+                $("#bulb").attr("src","IMG/img_bulb_off.jpg")
+            })
+        });
+    </script>
+</head>
+<body>
+    <img src="IMG/img_bulb_off.jpg" id="bulb" style="height: 200px;width: 250px;" alt="">
+</body>
+</html>

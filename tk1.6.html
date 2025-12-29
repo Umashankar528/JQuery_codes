@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Area of Circle using jQuery</title>
+  <script src="jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      $('#btn').click(function() {
+        let radius = prompt("Enter radius of the circle:");
+        radius = parseFloat(radius);
+        let area = 3.14 * radius * radius;
+          alert("Area of the circle is: " + area);
+      });
+    });
+  </script>
+</head>
+<body>
+
+  <h2>Find Area of Circle</h2>
+  <button id="btn">Calculate Area</button>
+</body>
+</html>

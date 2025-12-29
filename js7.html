@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    .err {
+      color: red;
+      font-size: 14px;
+    }
+    input, textarea {
+      width: 450px;
+      margin: 8px 0px;
+      padding: 8px;
+      border-radius: 8px; /* input & textarea ke corner gol */
+      border: 1px solid #ccc;
+    }
+    .form-box {
+      background-color: pink;
+      width: 470px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 15px; /* form ka outer box curve */
+    }
+  </style>
+  <script>
+    $(document).ready(function () {
+      $("#btnsave").click(function (e) {
+        e.preventDefault();
+
+        var status = true, name, email, mob, query, pass;
+
+        $(".err").remove();
+
+        name = $("#tname").val().trim();
+        email = $("#temail").val().trim();
+        mob = $("#tmob").val().trim();
+        query = $("#tquery").val().trim();
+        pass = $("#tpass").val().trim();
+
+        if (name.length == 0) {
+          $("#tname").after("<span class='err'>Please enter your name.</span>");
+          status = false;
+        } else if (name.length < 2) {
+          $("#tname").after("<span class='err'>Please enter a valid name.</span>");
+          status = false;
+        }
+
+        if (email.length == 0) {
+          $("#temail").after("<span class='err'>Please enter your email id.</span>");
+          status = false;
+        }
+
+        if (mob.length == 0) {
+          $("#tmob").after("<span class='err'>Please enter your mobile no.</span>");
+          status = false;
+        } else if (mob.length != 10) {
+          $("#tmob").after("<span class='err'>Mobile number must be 10 digits.</span>");
+          status = false;
+        } else {
+          var fdigit = parseInt(mob.charAt(0));
+          if (!(fdigit >= 6 && fdigit <= 9)) {
+            $("#tmob").after("<span class='err'>Invalid Mobile number.</span>");
+            status = false;
+          }
+        }
+
+        if ($("#rdbm").prop("checked") == false && $("#rdbf").prop("checked") == false) {
+          $("#spgen").after("<br><span class='err'>Please choose your gender.</span>");
+          status = false;
+        }
+
+        if (query.length == 0) {
+          $("#tquery").after("<span class='err'>Please type your query/concern.</span>");
+          status = false;
+        } else {
+          var wc = getWordCount(query);
+          if (wc < 10) {
+            $("#tquery").after("<span class='err'>Please type your query in detail (at least 10 words).</span>");
+            status = false;
+          }
+        }
+
+        if (pass.length < 6) {
+          $("#tpass").after("<span class='err'>Password must be at least 6 characters.</span>");
+          status = false;
+        }
+
+        if (status) {
+          $("form").submit();
+        }
+      });
+
+      function getWordCount(sent) {
+        var words = sent.trim().split(/\s+/);
+        return words.length;
+      }
+
+      // Show/Hide password
+      $("#showpass").change(function () {
+        const type = $(this).is(":checked") ? "text" : "password";
+        $("#tpass").attr("type", type);
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="form-box">
+    <h2 style="text-align: center;">Enquiry Form</h2>
+    <hr />
+    <form action="save.php" method="post">
+      <input type="text" id="tname" name="name" placeholder="Enter Name" />
+      <br>
+      <input type="email" id="temail" name="email" placeholder="Enter Email Id" />
+      <br>
+      <input type="number" id="tmob" name="mobile" placeholder="Enter Mobile No" />
+      <br>
+      Gender:
+      <input type="radio" id="rdbm" value="male" name="gender" style="height: 10px;width: 15px;">Male
+      <input type="radio" id="rdbf" value="female" name="gender" style="height: 10px;width: 15px;"><span id="spgen">Female</span>
+      <br>
+      <textarea id="tquery" name="query" placeholder="Type your query here" rows="5"></textarea>
+      <br>
+      <input type="password" id="tpass" name="password" placeholder="Enter Password" />
+      <br><br>
+      <input type="submit" id="btnsave" value="Submit" style="margin: auto; width: 100px; height: 30px; background-color: navy; color: white; border-radius: 8px;" />
+    </form>
+  </div>
+</body>
+</html>

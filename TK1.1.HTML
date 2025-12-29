@@ -1,0 +1,26 @@
+<!--Create a html page to read your name from a textbox and print 
+that name in a span tag on click of a button by using jQuery-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                var name = $("#txt").val();
+                $("#mydv").text("your name is: "+name);
+            } );
+        } );
+    </script>
+</head>
+<body>
+    <input type="text" id="txt" placeholder="Enter your name">
+    <br><br>
+    <input type="button" id="btn" value="click here">
+    <br><br>
+    <span id="mydv"></span>
+</body>
+</html>

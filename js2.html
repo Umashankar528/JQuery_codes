@@ -1,0 +1,30 @@
+<!--create a html page to read a value from an input tag and print that value inside a div tag on click 
+a button by using jQuery-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#btn").click(function () {
+                var x=$("#txt").val();
+                $("#mydv").text(x);
+
+            } );
+        } );
+    </script>
+</head>
+
+<body>
+    <input type="text" id="txt" placeholder="Type something here..."><br><br>
+    <input type="button" id="btn" value="Click Here">
+    <br><br>
+    <div id="mydv"></div>
+
+</body>
+
+</html>

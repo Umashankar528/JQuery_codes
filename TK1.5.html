@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--Create a html page to write the content of a div into another div on click 
+    of a button by using jQuery-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+    $(document).ready(function(){
+        $("#btn").click(function(){
+            var content = $("#dv1").html();
+            $("#dv2").html(content);
+        } );
+    } );
+    </script>
+</head>
+<body>
+    <div id="dv1" style="height: 200px; width: 200px;color: black;border: 2px solid black;text-align: center;">
+    <h1 style="text-align: center;">Welcome to Kss</h1>
+    <P style="text-align: center;">My am learning face in coding!</P>
+    </div>
+     &ensp; &ensp; &ensp; &ensp; &ensp; &ensp;<input type="button" name="" id="btn" value="print">
+    
+    <br><br>
+    <div id="dv2" style=" height: 200px; width: 200px;color: black;border: 2px solid black;">
+        
+    </div>
+</body>
+</html>

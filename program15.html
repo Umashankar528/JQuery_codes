@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .err{
+            color: red;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                var name,fname,age,mob,email,password,gen,address,status=true;
+                //reading the values from form tag
+                //name
+                name=$("#tname").val().trim();
+                lname=$("#lname").val().trim();
+                age=$("#tage").val().trim();
+                mob=$("#tmobn").val().trim();
+                email=$("#temail").val().trim();
+                password=$("#tpass").val().trim();
+                gen=$("#temail").val().trim();
+                address=$("#taddress").val().trim();
+                
+                $(".err").remove();
+                 if(password.length==0){
+                    status=false;
+                    $("#tpass").after("<span class='err'>Please Enter your password</span>")
+                }
+                 if(email.length==0){
+                    status=false;
+                    $("#temail").after("<span class='err'>Enter your your email</span>")
+                }
+                if(name.length==0){
+                    status=false;
+                    $("#tname").after("<span class='err'>Enter your name</span>")
+                }
+                else if(name.length<3){
+                    status=false;
+                    $("#tname").after("<span class='err'>Please enter your valid name</span>")
+                }36
+                //age
+                if(age.length==0){
+                    status=false;
+                    $("#tage").after("<span class='err'>Please enter your age </span>")
+                }
+                if(lname.length==0){
+                    status=false;
+                    $("#lname").after("<span class='err'>Please enter your lastname </span>")
+                }
+                 //gender validation
+                 if($("#rdbmale").prop("checked")==false && $("#rdbfemale").prop("checked")==false){
+                    status=false
+                 $("#g").afrter("<span class='err'>Please choose gender</span>")
+                 }
+                 //mobile number
+                 if(mob.length==0){
+                    status=false;
+                    $("#tmobn").after("<span class='err'>Please enter your mobile number!</span>")
+                 }
+                 else if(mob.length!=0){
+                    status=false
+                    $("#tmobn").after("<span class='err'>mobile number must be of 10 digit</span>")
+                 } else{
+                    var fdigit=mob.charcodeAt(0);
+                    if(!(fdigit>=54 && fdigit <=57))
+                 {
+                    status=false;
+                    $("#tmobn").after("<span class='err'>Please enter valid Indiajn mob number")
+                 }
+                 }
+                 //gender validation
+                 if($("#rdbmale").prop("checked")==false && $("#rdbfemale").prop("checked")==false)
+                 status=false;
+                $("#g").after("<span class='err'>Please choose gender</span>");
+                  //address
+                  if(address.length==0){
+                    status=false;
+                    $("#taddress").after("<span class='err'>Please enter address</span>")
+                  }
+                  else if(address.length<5){
+                    status=false;
+                    $("#taddress").after("<span clas='err'>Please enter your valid address</span>")
+                  }
+                  else{
+                    var count=0;
+                    for(x=0;x<address.length;x++){
+                        ch==address.charAt(x)
+                        if(ch==' ')
+                        count++
+                    }
+                    if(count<3){
+                        status=false;
+                        $("#taddress").after("<span class='err'>Please anter proper address<span>")
+                    }
+                  }
+                return status;
+            })
+        })
+    </script>
+</head>
+<body>
+    <legend>Enquery form</legend>
+     <form action="" method="post">
+    <input type="text" placeholder="Enter your name" id="tname">
+    <br><br>
+    <input type="text" placeholder="Enter your lastname" id="lname">
+    <br><br>
+    <input type="date" placeholder="Enter your age" id="tage">
+    <br><br>
+    <input type="number" placeholder="Enter your mob number" id="tmobn">
+    <br><br>
+    <input type="email" placeholder="Enter your email" id="temail">
+    <br><br>
+    <span id="g">
+        Gender: <input type="radio" value="male" id="rdmale" name="gen">male
+     <input type="radio" value="female" id="rdfemale" name="gen">female
+    <br><br>
+    </span>
+    <br><br>
+    <input type="password" placeholder="Enter your password" id="tpass">
+    <br><br>
+    <textarea name="" id="taddress" placeholder="enter your address"></textarea>
+    <br><br>
+    <input type="submit" value="Validate" id="btn">
+    </form>
+</body>
+</html>

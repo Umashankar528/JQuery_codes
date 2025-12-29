@@ -1,0 +1,32 @@
+<!--Create a html page to print the table of a given number.
+read a number from a textbox and print in textarea on click of a button by Using jQuery-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                var num = $("#num").val();
+                var x,result="";
+                for(x=1;x<=10;x++){
+                 result=result+(num * x) + "\n";
+                }
+                 $("#mydv").val(result);
+            }
+
+            );
+        }
+
+        );
+    </script>
+</head>
+<body>
+    <input type="number" id="num" placeholder="Enter any number"><br><br>
+    <input type="button" id="btn" value="click here"><br><br>
+    <textarea rows="12" id="mydv"></textarea>
+</body>
+</html>

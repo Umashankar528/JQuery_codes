@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--create a html page to read any two numbers from the user 
+    and print max nunmber from them inside a span tag by using jquery on click of a button-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#btnmax").click(function(){
+                var num1,num2,max;
+                num1=parseInt($("#tnum1").val());
+                num2=parseInt($("#tnum2").val());
+                max=num1>num2?num1:num2;
+                $("#spres").html("Max number is: <br>"+max+"</b>");
+            } );
+        });
+    </script>
+</head>
+<body>
+    <input type="number" name="" id="tnum1" placeholder="Enter first number">
+    <br><br>
+    <input type="number" name="" id="tnum2" placeholder="Enter second number"><br><br>
+    <input type="button" id="btnmax" value="Find max number">
+    <br><br>
+    <span id="spres"></span>
+    
+</body>
+</html>

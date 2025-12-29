@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <SCript src=""></SCript>
+    <script>
+        //Develop a html page to read two number from text box and check which one is smallest number
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                //alert("Ok button click");
+                n1=$("#num1").val();
+                n2=$("#num2").val();
+           if(n1<n2){
+            smallest=n1;
+           }
+           else{
+            smallest=n2;
+           }
+           $("#para").text(smallest);
+            });
+        });
+    </script>
+</head>
+<body>
+    <input type="number" placeholder="Enter first number" id="num1" >
+    <br><br>
+    <input type="number" placeholder="Enter second number" id="num2" >
+    <br><br>
+    <input type="button"  id="btn" value="getsmallest" >
+    <br>
+  <p id="para"></p>
+</body>
+</html>

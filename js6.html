@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Effects Demo</title>
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            // Show
+            $("#btnshow").click(function(){
+                $("#imgposter").show(2000);
+            });
+
+            // Hide
+            $("#btnhide").click(function(){
+                $("#imgposter").hide(1000);
+            });
+
+            // Toggle
+            $("#btntoggle").click(function(){
+                $("#imgposter").toggle(2000);
+            });
+
+            // Fade In
+            $("#btnfin").click(function(){
+                $("#imgposter").fadeIn(1000);
+            });
+
+            // Fade Out
+            $("#btnfout").click(function(){
+                $("#imgposter").fadeOut(2000);
+            });
+
+            // Fade Toggle
+            $("#btnft").click(function(){
+                $("#imgposter").fadeToggle(1000);
+            });
+
+            // Slide Up
+            $("#btnsup").click(function(){
+                $("#imgposter").slideUp(1000);
+            });
+
+            // Slide Down
+            $("#btnsd").click(function(){
+                $("#imgposter").slideDown(1000);
+            });
+
+            // Slide Toggle
+            $("#btnst").click(function(){
+                $("#imgposter").slideToggle(1000);
+            });
+        });
+    </script>
+</head>
+<body>
+
+    <h2>jQuery Effects Demo</h2>
+
+    <!-- Buttons for actions -->
+    <button id="btnshow">Show</button>
+    <button id="btnhide">Hide</button>
+    <button id="btntoggle">Toggle</button>
+    <button id="btnfin">Fade In</button>
+    <button id="btnfout">Fade Out</button>
+    <button id="btnft">Fade Toggle</button>
+    <button id="btnsup">Slide Up</button>
+    <button id="btnsd">Slide Down</button>
+    <button id="btnst">Slide Toggle</button>
+
+    <br><br>
+
+    <!-- Image -->
+    <img id="imgposter" src="banner.png" alt="Banner Image" width="100%" height="800px" />
+
+</body>
+</html>

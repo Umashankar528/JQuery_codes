@@ -1,0 +1,54 @@
+<!--Create a html page to perform arithmetic operation by using jQuery as show below-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script>
+     $(document).ready(function(){
+       $("#Add").click(function(){
+            var num1 = parseFloat($("#txt").val());
+            var num2 = parseFloat($("#txt2").val());
+            var result = num1 + num2;
+            $("#result").html("Addition of two numbers is: " + result);
+        });
+        $("#sub").click(function(){
+            var num1 = parseFloat($("#txt").val());
+            var num2 = parseFloat($("#txt2").val());
+            var result = num1 - num2;
+            $("#result").html("subtraction of two numbers is: " + result);
+        });
+        $("#mul").click(function(){
+            var num1 = parseFloat($("#txt").val());
+            var num2 = parseFloat($("#txt2").val());
+            var result = num1 * num2;
+            $("#result").html("multi of two numbers is: " + result);
+        });
+        $("#div").click(function(){
+            var num1 = parseFloat($("#txt").val());
+            var num2 = parseFloat($("#txt2").val());
+            var result = num1 / num2;
+            $("#result").html("division of two numbers is: " + result);
+        });
+     });
+        
+    </script>
+</head>
+<body bgcolor="aqua">
+   <div style="height: 250px;width: 400px; background-color: white;margin: auto;border: 2px solid black;">
+    <br><br>
+<center>
+     <input style="height: 40px;width: 300px;" type="number" name="" id="txt" placeholder="Enter your first number"> <br><br>
+    <input style="height: 40px;width: 300px;" type="number" name="" id="txt2" placeholder="Enter your second number"> <br><br>
+    <input type="button" class="btn" value="Add" id="Add">
+    <input type="button" class="btn" value="Sub" id="sub">
+    <input type="button" class="btn" value="Mul" id="mul">
+    <input type="button" class="btn" value="Div" id="div"><br><br>
+    <p id="result"></p>
+</center>
+   </div>
+
+</body>
+</html>
